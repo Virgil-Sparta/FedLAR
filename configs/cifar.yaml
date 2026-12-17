@@ -1,0 +1,73 @@
+seed: 1
+output_root: outputs
+resume: true
+runtime:
+  require_cuda: true
+  amp: true
+  channels_last: true
+  num_workers: 0
+data:
+  dataset: cifar10
+  root: data
+  download: false
+partition:
+  num_clients: 20
+  alpha: 0.5
+  min_size: 50
+noise:
+  type: symmetric
+  rate: 0.4
+model:
+  name: resnet18_cifar
+federation:
+  rounds: 300
+  participation_rate: 0.5
+  local_epochs: 1
+  train_batch_size: 128
+  measure_batch_size: 512
+training_reweighting:
+  minimum_class_rank_samples: 20
+  ema_rank_threshold: 0.5
+  minimum_weight: 0.2
+hc_lar:
+  trusted_ema_rank: 0.6
+  balance_context_classes: true
+  minimum_context_samples: 32
+  minimum_trusted_per_class: 5
+  minimum_class_rank_samples: 20
+  minimum_participations: 10
+  semantic_window: 3
+  minimum_semantic_margin: 0.2
+  history_window: 5
+  persistence_required: 3
+  contrast_z_threshold: 0.5
+  uncertainty_lambda: 1.0
+  ema_suspicion_threshold: 0.6
+hc_lar_training:
+  lar2_evidence_start_round: 60
+  lar2_action_start_round: 80
+  lar2_window_size: 4
+  lar2_required_confirmations: 2
+  lar2_ambiguous_ttl_participations: 5
+  lar2_strict_ttl_participations: 5
+  lar2_ambiguous_observed_multiplier: 1.0
+  lar2_strict_observed_multiplier: 0.5
+  lar2_broad_min_semantic_confidence: 0.5
+  lar2_broad_min_history_lcb: 0.0
+  lar2_broad_min_ema_rank: 0.65
+  lar2_broad_min_persistence_count: 2
+  lar2_strict_min_semantic_confidence: 0.65
+  lar2_strict_min_history_lcb: 0.5
+  lar2_strict_min_ema_rank: 0.8
+  lar2_strict_min_persistence_count: 3
+optimizer:
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  persistence_checkpoint_interval_rounds: 10
+tracker:
+  warmup_participations: 5
+  ema_beta: 0.8
+  stability_window: 5
+evaluation:
+  every_rounds: 10
